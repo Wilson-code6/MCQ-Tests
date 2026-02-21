@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online MCQ Test</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f6f9;
+    margin: 0;
+}
+
+.container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    padding: 10px 20px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.question {
+    margin: 20px 0;
+}
+.hidden {
+    display: none;
+}
+.result {
+    font-size: 20px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="loginSection">
+    <h2>Student Details</h2>
+    <input type="text" id="name" placeholder="Enter your name" required>
+    <input type="email" id="email" placeholder="Enter your email" required>
+    <button onclick="startTest()">Start Test</button>
+</div>
+
+<div class="container hidden" id="testSection">
+    <h2>MCQ Test</h2>
+    <form id="quizForm">
+
+        <div class="question">
+            <p>1. Fruits are formed from?</p>
+            <input type="radio" name="q1" value="a"> Stamen<br>
+            <input type="radio" name="q1" value="b"> Stigma<br>
+            <input type="radio" name="q1" value="c"> Ovary<br>
+            <input type="radio" name="q1" value="d"> Ovule<br>
+        </div>
+
+        <div class="question">
+            <p>2. Reproduction is essential to?</p>
+            <input type="radio" name="q2" value="a"> Keep organism alive<br>
+            <input type="radio" name="q2" value="b"> Energy need<br>
+            <input type="radio" name="q2" value="c"> Maintain growth<br>
+            <input type="radio" name="q2" value="d"> Continue species<br>
+        </div>
+
+        <div class="question">
+            <p>3. Stamens are collectively called?</p>
+            <input type="radio" name="q3" value="a"> Androecium<br>
+            <input type="radio" name="q3" value="b"> Filament<br>
+            <input type="radio" name="q3" value="c"> Anther<br>
+            <input type="radio" name="q3" value="d"> Gynoecium<br>
+        </div>
+
+        <button type="button" onclick="submitTest()">Submit Test</button>
+    </form>
+</div>
+
+<div class="container hidden" id="resultSection">
+    <h2>Result</h2>
+    <div class="result" id="score"></div>
+    <br>
+    <a href="question-paper.pdf" download>
+        <button>Download Question Paper</button>
+    </a>
+</div>
+
+<script>
+function startTest() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    if(name === "" || email === "") {
+        alert("Please fill all details");
+        return;
+    }
+
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("testSection").classList.remove("hidden");
+}
+
+function submitTest() {
+
+    let answers = {
+        q1: "c",
+        q2: "d",
+        q3: "a"
+    };
+
+    let score = 0;
+
+    for(let key in answers) {
+        let selected = document.querySelector('input[name="'+key+'"]:checked');
+        if(selected && selected.value === answers[key]) {
+            score++;
+        }
+    }
+
+    document.getElementById("testSection").classList.add("hidden");
+    document.getElementById("resultSection").classList.remove("hidden");
+    document.getElementById("score").innerHTML = "Your Score: " + score + " / 3";
+}
+</script>
+
+</body>
+</html>
